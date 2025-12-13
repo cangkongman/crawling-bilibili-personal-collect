@@ -267,7 +267,7 @@ def GetCover(Photo_path, PhotoURL_filename):
                 tasks = list(zip(url_list, filepath_list))
                 
                 # 使用线程池并行下载
-                with futures.ThreadPoolExecutor(max_workers=10) as executor:
+                with futures.ThreadPoolExecutor(max_workers=5) as executor:
                     future_to_task = {executor.submit(download_worker, task): task for task in tasks}
                     
                     # 处理完成的任务
@@ -346,7 +346,7 @@ def GetFace(Face_Path, PhotoURL_filename):
                 return filename
             
             # 使用线程池并行下载
-            with futures.ThreadPoolExecutor(max_workers=10) as executor:
+            with futures.ThreadPoolExecutor(max_workers=5) as executor:
                 future_to_item = {executor.submit(download_worker, item): item for item in url_list}
                 for future in futures.as_completed(future_to_item):
                     item = future_to_item[future]
