@@ -256,7 +256,7 @@ def GetCover(Photo_path, PhotoURL_filename):
             url_list.append(url)
             filepath_list.append(filepath)
             
-            # 每10个URL或最后一组进行批量处理
+            # 每5个URL或最后一组进行批量处理
             if len(url_list) == 10 or fav_count == len(PhotoURL_dict[fav_name]):
                 # 定义工作函数，处理单个URL的下载
                 def download_worker(url_filepath_pair):
@@ -322,7 +322,7 @@ def GetFace(Face_Path, PhotoURL_filename):
             url_list.append((default_url, filepath, filename))
             logger.error('封面获取错误, 使用其他图片代替')
         
-        # 每10个URL或最后一组进行批量处理
+        # 每5个URL或最后一组进行批量处理
         if len(url_list) == 10 or count == MaxCount:
             def download_worker(item):
                 url, filepath, filename = item
