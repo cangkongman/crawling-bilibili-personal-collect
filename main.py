@@ -256,8 +256,8 @@ def GetCover(Photo_path, PhotoURL_filename):
             url_list.append(url)
             filepath_list.append(filepath)
             
-            # 每10个URL或最后一组进行批量处理
-            if len(url_list) == 10 or fav_count == len(PhotoURL_dict[fav_name]):
+            # 每5个URL或最后一组进行批量处理
+            if len(url_list) == 5 or fav_count == len(PhotoURL_dict[fav_name]):
                 # 定义工作函数，处理单个URL的下载
                 def download_worker(url_filepath_pair):
                     url, filepath = url_filepath_pair
@@ -267,7 +267,7 @@ def GetCover(Photo_path, PhotoURL_filename):
                 tasks = list(zip(url_list, filepath_list))
                 
                 # 使用线程池并行下载
-                with futures.ThreadPoolExecutor(max_workers=10) as executor:
+                with futures.ThreadPoolExecutor(max_workers=5) as executor:
                     future_to_task = {executor.submit(download_worker, task): task for task in tasks}
                     
                     # 处理完成的任务
@@ -322,8 +322,8 @@ def GetFace(Face_Path, PhotoURL_filename):
             url_list.append((default_url, filepath, filename))
             logger.error('封面获取错误, 使用其他图片代替')
         
-        # 每10个URL或最后一组进行批量处理
-        if len(url_list) == 10 or count == MaxCount:
+        # 每5个URL或最后一组进行批量处理
+        if len(url_list) == 5 or count == MaxCount:
             def download_worker(item):
                 url, filepath, filename = item
                 image_content = download_picture(url)
@@ -346,7 +346,7 @@ def GetFace(Face_Path, PhotoURL_filename):
                 return filename
             
             # 使用线程池并行下载
-            with futures.ThreadPoolExecutor(max_workers=10) as executor:
+            with futures.ThreadPoolExecutor(max_workers=5) as executor:
                 future_to_item = {executor.submit(download_worker, item): item for item in url_list}
                 for future in futures.as_completed(future_to_item):
                     item = future_to_item[future]
